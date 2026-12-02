@@ -27,6 +27,7 @@ import java.util.*;
 public class ReCommonConstants {
     public static final List<Block> SIGNS = new ArrayList<>();
     public static final List<Block> HANGING_SIGNS = new ArrayList<>();
+    public static final List<Block> NON_FLAMMABLE_BLOCKS = new ArrayList<>();
     public static final Map<Item, BreastArmorData> BREAST_ARMOR_CAPABILITIES = new HashMap<>();
     public static final Map<ResourceLocation, BoatType> BOATS = new HashMap<>();
     public static final Map<ResourceLocation, Recolor> COLORS = new HashMap<>();

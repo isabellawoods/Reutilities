@@ -11,14 +11,18 @@ import melonystudios.reutilities.command.ReCommands;
 import melonystudios.reutilities.compat.femalegender.BreastArmorCapabilities;
 import melonystudios.reutilities.data.recipe.InternalReRecipeProvider;
 import melonystudios.reutilities.data.tag.*;
+import melonystudios.reutilities.option.ReCommonOptions;
 import melonystudios.reutilities.util.ReRegistries;
 import melonystudios.reutilities.util.ReCommonConstants;
 import melonystudios.reutilities.entity.ReAttachmentTypes;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -29,6 +33,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import org.slf4j.Marker;
 import org.slf4j.MarkerFactory;
@@ -68,6 +73,15 @@ public class ReEvents {
 
             // Miscellaneous
             generator.addProvider(true, new InternalReRecipeProvider(output, registries));
+        }
+    }
+
+    @SubscribeEvent
+    public static void addNotFlammableTooltip(ItemTooltipEvent event) {
+        if (event.getItemStack().getItem() instanceof BlockItem blockItem
+                && ReCommonConstants.NON_FLAMMABLE_BLOCKS.contains(blockItem.getBlock())
+                && ReCommonOptions.NOT_FLAMMABLE_TOOLTIP.get()) {
+            event.getToolTip().add(Component.translatable("tooltip.reutilities.not_flammable").withStyle(ChatFormatting.RED));
         }
     }
 

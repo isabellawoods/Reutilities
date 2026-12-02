@@ -42,6 +42,8 @@
   "config.reutilities.panorama_save_folder.tooltip": "Which folder panoramic screenshots should be saved to. Defaults to \"panorama\".",
   "config.reutilities.maximum_bust_size": "§l[FGM]§r Maximum Bust Size",
   "config.reutilities.maximum_bust_size.tooltip": "How big the breasts added by Female Gender Mod can be. Defaults to 0.8.\n§eValues above 1 can cause:\n∙ An increasing gap between the underboob and the player's chest;\n∙ The upper part of the breasts to detach from the player's body.",
+  "config.reutilities.not_flammable_tooltip": "Show \"Not Flammable\" on Tooltips",
+  "config.reutilities.not_flammable_tooltip.tooltip": "Whether to show a \"§cNot flammable.§r\n§cTry restarting your game.§r\" tooltip on blocks that could not be added to the flammable blocks list.\n\nIf a block has this tooltip, there most likely is an error in the logs about this.",
 
   "commands.itembehavior.set.success.single": "Added item behavior %s to %s",
   "commands.itembehavior.set.success.multiple": "Added item behavior %s to %s players",
@@ -187,6 +189,7 @@
   "tooltip.reutilities.character": "Character: %s",
   "tooltip.reutilities.player": "Player: %s",
   "tooltip.reutilities.design": "Clothing Design:",
+  "tooltip.reutilities.not_flammable": "Not flammable. Try restarting the game.",
 
   "logger.reutilities.outside_bounds": "Value must be within %s and %s; is %s",
   "logger.reutilities.wood_type.non_existent": "Wood type does not exist in any mod: '%s'",

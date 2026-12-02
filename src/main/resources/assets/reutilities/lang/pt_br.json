@@ -42,6 +42,8 @@
   "config.reutilities.panorama_save_folder.tooltip": "O nome da pasta onde as capturas panorâmicas serão salvas. O padrão é \"panorama\".",
   "config.reutilities.maximum_bust_size": "§l[FGM]§r Tamanho máximo do busto",
   "config.reutilities.maximum_bust_size.tooltip": "Determina o tamanho máximos dos seios adicionados pelo Female Gender Mod. O padrão é 0.8.\n§eValores acima de 1 podem fazer com que:\n∙ Apareça uma abertura entre a parte inferior dos seios e o corpo do jogador;\n∙ A parte superior dos seios se desconecte do corpo do jogador.",
+  "config.reutilities.not_flammable_tooltip": "Mostrar \"Não é inflamável\" na tooltip",
+  "config.reutilities.not_flammable_tooltip.tooltip": "Se a frase \"§cNão é inflamável.§r\n§cTente reiniciar o jogo.§r\" deve aparecer na descrição dos blocos que não foram adicionados a lista de blocos inflamáveis.\n\nSe um bloco tem essa frase em sua descrição, provavelmente tem algo relacionado nos logs.",
 
   "commands.itembehavior.set.success.single": "Adicionou o funcionamento de item %s em %s",
   "commands.itembehavior.set.success.multiple": "Adicionou o funcionamento de item %s para %s jogadores",
@@ -187,6 +189,7 @@
   "tooltip.reutilities.character": "Personagem: %s",
   "tooltip.reutilities.player": "Jogador(a): %s",
   "tooltip.reutilities.design": "Design da roupa:",
+  "tooltip.reutilities.not_flammable": "Não é inflamável. Tente reiniciar o jogo.",
 
   "logger.reutilities.outside_bounds": "Valor tem que estar entre %s e %s; é %s",
   "logger.reutilities.wood_type.non_existent": "Tipo de madeira não existe em nenhum mod: '%s'",

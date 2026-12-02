@@ -34,6 +34,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
 import net.neoforged.neoforge.capabilities.EntityCapability;
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.Marker;
+import org.slf4j.MarkerFactory;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -52,6 +54,7 @@ public class ReAPI {
     public static final EntityCapability<FullBodyOutfit, Void> OUTFIT_CAPABILITY = EntityCapability.createVoid(Reutilities.reutilities("full_body_outfit"), FullBodyOutfit.class);
     /// The `reutilities:cape` entity capability, used to store capes on entities.
     public static final EntityCapability<WornRecape, Void> CAPE_CAPABILITY = EntityCapability.createVoid(Reutilities.reutilities("cape"), WornRecape.class);
+    private static final Marker MARKER = MarkerFactory.getMarker("ReAPI");
 
     /// Adds various boat types to *Reutilities'* boat map.
     ///
@@ -108,8 +111,8 @@ public class ReAPI {
     /// @param signs An array of signs to add.
     /// @see melonystudios.reutilities.block.custom.ReStandingSignBlock ReStandingSignBlock
     /// @see melonystudios.reutilities.block.custom.ReWallSignBlock ReWallSignBlock
-    /// @deprecated Use *NeoForge*'s [`BlockEntityTypeAddBlocksEvent`][net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent] instead.
-   @Deprecated(since = "1.6.0", forRemoval = true)
+    /// @deprecated Use *NeoForge*'s [`BlockEntityTypeAddBlocksEvent`][net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent] instead and add your signs to the vanilla `minecraft:sign` block entity.
+   @Deprecated(since = "1.6.0")
     public static void addSigns(Block... signs) {
         SIGNS.addAll(List.of(signs));
     }
@@ -120,8 +123,8 @@ public class ReAPI {
     /// @param hangingSigns An array of hanging signs to add.
     /// @see melonystudios.reutilities.block.custom.ReCeilingHangingSignBlock ReCeilingHangingSignBlock
     /// @see melonystudios.reutilities.block.custom.ReWallHangingSignBlock ReWallHangingSignBlock
-    /// @deprecated Use *NeoForge*'s [`BlockEntityTypeAddBlocksEvent`][net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent] instead.
-    @Deprecated(since = "1.6.0", forRemoval = true)
+    /// @deprecated Use *NeoForge*'s [`BlockEntityTypeAddBlocksEvent`][net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent] instead and add your signs to the vanilla `minecraft:hanging_sign` block entity.
+    @Deprecated(since = "1.6.0")
     public static void addHangingsSigns(Block... hangingSigns) {
         HANGING_SIGNS.addAll(List.of(hangingSigns));
     }
@@ -133,8 +136,13 @@ public class ReAPI {
     /// @param encouragement The chance of fire wanting to spread to this block.
     /// @param flammability The chance that this block will actually burn out when on fire.
     public static void flammable(Block block, int encouragement, int flammability) {
-        FireBlock fire = (FireBlock) Blocks.FIRE;
-        fire.setFlammable(block, encouragement, flammability);
+        try {
+            FireBlock fire = (FireBlock) Blocks.FIRE;
+            fire.setFlammable(block, encouragement, flammability);
+        } catch (Exception exception) {
+            Reutilities.LOGGER.error(MARKER, "Could not add '{}' to the block flammability map", BuiltInRegistries.BLOCK.getKey(block), exception);
+            NON_FLAMMABLE_BLOCKS.add(block);
+        }
     }
 
     /// Whether a tooltip can be displayed on an item, or is hidden by the [`reutilities:hide_components`][ReDataComponents#HIDE_COMPONENTS] component.

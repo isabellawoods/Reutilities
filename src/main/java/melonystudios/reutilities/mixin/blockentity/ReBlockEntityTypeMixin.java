@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Set;
 
-/// @deprecated Use *NeoForge*'s [`BlockEntityTypeAddBlocksEvent`][net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent] instead.
+/// @deprecated Use *NeoForge*'s [`BlockEntityTypeAddBlocksEvent`][net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent] instead and add your signs to the vanilla `minecraft:sign` or `minecraft:hanging_sign` block entities.
 @Mixin(BlockEntityType.class)
-@Deprecated(since = "1.6.0", forRemoval = true)
+@Deprecated(since = "1.6.0")
 public abstract class ReBlockEntityTypeMixin {
     @Shadow
     public abstract Set<Block> getValidBlocks();
